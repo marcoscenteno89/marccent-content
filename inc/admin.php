@@ -240,7 +240,10 @@ add_filter( 'marccent_export_parts', function ( $parts ) {
 	$parts['content']      = array(
 		'label'  => __( 'Field groups and post types (Fields)', 'marccent-content' ),
 		'export' => 'mcc_spec_json',
-		'import' => 'mcc_save_spec',
+		// A kit's file (its "kit" header) adds its groups and types to the site's; a site's own export replaces them.
+		'import' => function ( array $data, array $file = array() ) {
+			return mcc_save_spec( isset( $file['kit'] ) ? mcc_kit_spec( $data ) : $data );
+		},
 	);
 	$parts['site_content'] = array(
 		'label'  => __( 'Site content (the groups on the site)', 'marccent-content' ),
