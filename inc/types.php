@@ -395,6 +395,23 @@ function mcc_save_object_group( string $group, string $kind, int $id, $values ):
 }
 
 /**
+ * A kit's field groups and post types are added to the site's spec: a name the site already has keeps the site's
+ * copy (docs/KITS.md). Returns the merged spec, to be checked and saved by mcc_save_spec().
+ */
+function mcc_kit_spec( array $kit ): array {
+	$spec = mcc_spec();
+	$kit  = mcc_canonical( $kit );
+	foreach ( array( 'types', 'groups' ) as $part ) {
+		foreach ( $kit[ $part ] as $name => $item ) {
+			if ( ! isset( $spec[ $part ][ $name ] ) ) {
+				$spec[ $part ][ $name ] = $item;
+			}
+		}
+	}
+	return $spec;
+}
+
+/**
  * Checks a spec and saves it (the marccent_content option), so the next load registers it. Returns true, or a
  * WP_Error listing what's wrong (nothing is saved then).
  */
