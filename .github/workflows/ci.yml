@@ -54,3 +54,5 @@ jobs:
           $WP plugin activate marccent-blocks marccent-content
       - name: Private-field rules
         run: php wordpress/wp-content/plugins/marccent-content/tests/private-where.php
+      - name: Where operators, dates and today
+        run: php wordpress/wp-content/plugins/marccent-content/tests/where-operators.php
