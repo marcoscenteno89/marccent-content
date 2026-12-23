@@ -135,7 +135,7 @@ function mcc_is_many( array $f ): bool {
  * On delete: a post deleted for good (not trashed: that can be restored) leaves no relation pointing to it. Every
  * relation field to its type, in a group that doesn't repeat (each related post its own meta row), loses the rows
  * that hold its id: set null, Django's SET_NULL. A relation in a repeating group's rows is inside the rows' one value
- * and stays (the deleted post doesn't show: mcc_related_ids). Cascade and protect, per relation, are for after 1.0.
+ * and stays (the deleted post doesn't show: mcc_related_ids). Cascade and protect, per relation, are not built yet.
  */
 add_action( 'before_delete_post', function ( int $post_id ) {
 	global $wpdb;
